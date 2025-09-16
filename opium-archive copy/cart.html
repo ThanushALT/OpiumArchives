@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CART - OPIUM ARCHIVE</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">OPIUM</span>
+                <span class="logo-subtext">ARCHIVE</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">HOME</a>
+                <a href="index.html#gallery" class="nav-link">GALLERY</a>
+                <a href="index.html#about" class="nav-link">ABOUT</a>
+                <a href="index.html#contact" class="nav-link">CONTACT</a>
+                <a href="cart.html" class="nav-link cart-link">
+                    CART
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" class="nav-link" onclick="logout()">LOGOUT</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Cart Section -->
+        <section class="cart-section">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h1 class="cart-title">CART</h1>
+                    <p class="cart-subtitle">YOUR SELECTED ITEMS</p>
+                </div>
+                
+                <div class="cart-content">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be populated here -->
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-content">
+                            <h3 class="summary-title">ORDER SUMMARY</h3>
+                            <div class="promo-section">
+                                <h4 class="promo-title">PROMO CODE</h4>
+                                <div class="promo-input-container">
+                                    <input type="text" id="promoInput" class="promo-input" placeholder="Enter code">
+                                    <button class="promo-btn" onclick="applyPromo()">APPLY</button>
+                                </div>
+                                <div id="promoMessage" class="promo-message"></div>
+                            </div>
+                            
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span class="summary-label">SUBTOTAL</span>
+                                    <span class="summary-value" id="subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-row" id="discountRow" style="display: none;">
+                                    <span class="summary-label">DISCOUNT (50%)</span>
+                                    <span class="summary-value" id="discount">-$0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">SHIPPING</span>
+                                    <span class="summary-value">FREE</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">TAX</span>
+                                    <span class="summary-value" id="tax">$0.00</span>
+                                </div>
+                                <div class="summary-row total-row">
+                                    <span class="summary-label">TOTAL</span>
+                                    <span class="summary-value" id="total">$0.00</span>
+                                </div>
+                            </div>
+                            <button class="checkout-btn" id="checkoutBtn">CHECKOUT</button>
+                            <a href="index.html#gallery" class="continue-shopping">CONTINUE SHOPPING</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 OPIUM ARCHIVE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-modal-content">
+            <span class="payment-close">&times;</span>
+            <div class="payment-header">
+                <h2 class="payment-title">PAYMENT</h2>
+                <p class="payment-subtitle">COMPLETE YOUR ORDER</p>
+            </div>
+            
+            <div class="payment-body">
+                <div class="payment-section">
+                    <h3 class="section-title">SHIPPING ADDRESS</h3>
+                    <div class="form-row">
+                        <input type="text" id="firstName" class="payment-input" placeholder="FIRST NAME" required>
+                        <input type="text" id="lastName" class="payment-input" placeholder="LAST NAME" required>
+                    </div>
+                    <input type="text" id="address" class="payment-input full-width" placeholder="ADDRESS" required>
+                    <div class="form-row">
+                        <input type="text" id="city" class="payment-input" placeholder="CITY" required>
+                        <input type="text" id="state" class="payment-input" placeholder="STATE" required>
+                        <input type="text" id="zipCode" class="payment-input" placeholder="ZIP CODE" required>
+                    </div>
+                    <input type="text" id="country" class="payment-input full-width" placeholder="COUNTRY" required>
+                </div>
+
+                <div class="payment-section">
+                    <h3 class="section-title">PAYMENT INFORMATION</h3>
+                    <input type="text" id="cardNumber" class="payment-input full-width" placeholder="CARD NUMBER" required>
+                    <div class="form-row">
+                        <input type="text" id="expiryDate" class="payment-input" placeholder="MM/YY" required>
+                        <input type="text" id="cvv" class="payment-input" placeholder="CVV" required>
+                    </div>
+                    <input type="text" id="cardName" class="payment-input full-width" placeholder="NAME ON CARD" required>
+                </div>
+
+                <div class="payment-section">
+                    <h3 class="section-title">ORDER SUMMARY</h3>
+                    <div id="paymentOrderSummary" class="order-summary-payment">
+                        <!-- Order items will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-footer">
+                <div class="payment-total">
+                    <span class="total-label">TOTAL TO PAY</span>
+                    <span id="paymentTotal" class="total-amount">$0.00</span>
+                </div>
+                <button id="processPaymentBtn" class="process-payment-btn">PAY NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logout function
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('opiumCart')) || [];
+        let promoApplied = false;
+        let discountAmount = 0;
+        
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+                cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>YOUR CART IS EMPTY</h3>
+                        <p>Add some items from the gallery</p>
+                        <a href="index.html#gallery" class="shop-btn">SHOP NOW</a>
+                    </div>
+                `;
+                updateSummary();
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">${item.title}</h3>
+                        <p class="item-size">SIZE: ${item.size}</p>
+                        <p class="item-price">${item.price}</p>
+                    </div>
+                    <div class="item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity-display">${item.quantity}</span>
+                            <button class="quantity-btn plus" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${item.id})">REMOVE</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateSummary();
+        }
+        
+        function updateQuantity(itemId, change) {
+            const item = cart.find(item => item.id === itemId);
+            if (!item) return;
+            
+            const newQuantity = item.quantity + change;
+            
+            if (newQuantity <= 0) {
+                removeItem(itemId);
+                return;
+            }
+            
+            // Check if quantity exceeds 2 per item
+            if (newQuantity > 2) {
+                alert('Maximum 2 items per product allowed');
+                return;
+            }
+            
+            item.quantity = newQuantity;
+            localStorage.setItem('opiumCart', JSON.stringify(cart));
+            renderCartItems();
+            updateCartCount();
+        }
+        
+        function removeItem(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            localStorage.setItem('opiumCart', JSON.stringify(cart));
+            renderCartItems();
+            updateCartCount();
+        }
+        
+        function updateSummary() {
+            const subtotalElement = document.getElementById('subtotal');
+            const taxElement = document.getElementById('tax');
+            const totalElement = document.getElementById('total');
+            const discountElement = document.getElementById('discount');
+            const discountRow = document.getElementById('discountRow');
+            
+            const subtotal = cart.reduce((sum, item) => {
+                const price = parseFloat(item.price.replace('$', ''));
+                return sum + (price * item.quantity);
+            }, 0);
+            
+            // Calculate discount if promo is applied
+            if (promoApplied) {
+                discountAmount = subtotal * 0.5; // 50% discount
+                discountElement.textContent = `-$${discountAmount.toFixed(2)}`;
+                discountRow.style.display = 'flex';
+            } else {
+                discountAmount = 0;
+                discountRow.style.display = 'none';
+            }
+            
+            const afterDiscount = subtotal - discountAmount;
+            const tax = afterDiscount * 0.08; // 8% tax on discounted amount
+            const total = afterDiscount + tax;
+            
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function applyPromo() {
+            const promoInput = document.getElementById('promoInput');
+            const promoMessage = document.getElementById('promoMessage');
+            const promoCode = promoInput.value.trim().toLowerCase();
+            
+            if (promoCode === '00opium') {
+                promoApplied = true;
+                promoMessage.textContent = '50% discount applied!';
+                promoMessage.className = 'promo-message success';
+                promoInput.disabled = true;
+                document.querySelector('.promo-btn').disabled = true;
+                updateSummary();
+            } else if (promoCode === '') {
+                promoMessage.textContent = 'Please enter a promo code';
+                promoMessage.className = 'promo-message error';
+            } else {
+                promoMessage.textContent = 'Invalid promo code';
+                promoMessage.className = 'promo-message error';
+            }
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            
+            // Open payment modal
+            openPaymentModal();
+        }
+
+        function openPaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            const orderSummary = document.getElementById('paymentOrderSummary');
+            const totalElement = document.getElementById('paymentTotal');
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => {
+                const price = parseFloat(item.price.replace('$', ''));
+                return sum + (price * item.quantity);
+            }, 0);
+            
+            const afterDiscount = subtotal - discountAmount;
+            const tax = afterDiscount * 0.08;
+            const finalTotal = afterDiscount + tax;
+            
+            // Populate order summary
+            orderSummary.innerHTML = cart.map(item => `
+                <div class="order-item-payment">
+                    <div class="order-item-details">
+                        <span class="order-item-name">${item.title}</span>
+                        <span class="order-item-size">Size: ${item.size} | Qty: ${item.quantity}</span>
+                    </div>
+                    <span class="order-item-price">${item.price}</span>
+                </div>
+            `).join('');
+            
+            // Add totals to summary
+            orderSummary.innerHTML += `
+                <div class="order-item-payment">
+                    <div class="order-item-details">
+                        <span class="order-item-name">SUBTOTAL</span>
+                    </div>
+                    <span class="order-item-price">$${subtotal.toFixed(2)}</span>
+                </div>
+            `;
+            
+            if (promoApplied) {
+                orderSummary.innerHTML += `
+                    <div class="order-item-payment">
+                        <div class="order-item-details">
+                            <span class="order-item-name">DISCOUNT (50%)</span>
+                        </div>
+                        <span class="order-item-price">-$${discountAmount.toFixed(2)}</span>
+                    </div>
+                `;
+            }
+            
+            orderSummary.innerHTML += `
+                <div class="order-item-payment">
+                    <div class="order-item-details">
+                        <span class="order-item-name">TAX</span>
+                    </div>
+                    <span class="order-item-price">$${tax.toFixed(2)}</span>
+                </div>
+            `;
+            
+            totalElement.textContent = `$${finalTotal.toFixed(2)}`;
+            
+            // Show modal
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        async function processPayment() {
+            const processBtn = document.getElementById('processPaymentBtn');
+            processBtn.disabled = true;
+            processBtn.textContent = 'PROCESSING...';
+            
+            // Get form data
+            const orderData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                zipCode: document.getElementById('zipCode').value,
+                country: document.getElementById('country').value,
+                cardNumber: document.getElementById('cardNumber').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                cvv: document.getElementById('cvv').value,
+                cardName: document.getElementById('cardName').value,
+                items: cart,
+                promoApplied: promoApplied,
+                discountAmount: discountAmount
+            };
+            
+            try {
+                const response = await fetch('/api/process-order', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Success - show confirmation
+                    alert('Payment processed successfully! Order confirmation sent to your email.');
+                    
+                    // Clear cart
+                    cart = [];
+                    promoApplied = false;
+                    discountAmount = 0;
+                    localStorage.setItem('opiumCart', JSON.stringify(cart));
+                    renderCartItems();
+                    updateCartCount();
+                    
+                    // Close modal
+                    closePaymentModal();
+                } else {
+                    alert('Payment failed: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                alert('Payment processing failed. Please try again.');
+            } finally {
+                processBtn.disabled = false;
+                processBtn.textContent = 'PAY NOW';
+            }
+        }
+        
+        // Initialize cart page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCartItems();
+            updateCartCount();
+            
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // Payment modal event listeners
+            const paymentModal = document.getElementById('paymentModal');
+            const paymentClose = document.querySelector('.payment-close');
+            const processPaymentBtn = document.getElementById('processPaymentBtn');
+            
+            paymentClose.addEventListener('click', closePaymentModal);
+            processPaymentBtn.addEventListener('click', processPayment);
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === paymentModal) {
+                    closePaymentModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

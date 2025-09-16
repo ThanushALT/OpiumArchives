@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPIUM ARCHIVE</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">OPIUM</span>
+                <span class="logo-subtext">ARCHIVE</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#gallery" class="nav-link">GALLERY</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#contact" class="nav-link">CONTACT</a>
+                <a href="cart.html" class="nav-link cart-link" onclick="goToCart()">
+                    CART
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="#" class="nav-link" onclick="logout()">LOGOUT</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">OPIUM</span>
+                        <span class="title-line">ARCHIVE</span>
+                    </h1>
+                    <div class="hero-cta">
+                        <button class="cta-button">ENTER</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery">
+            <div class="section-header">
+                <h2 class="section-title">ARCHIVE</h2>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-grid">
+                    <!-- Your actual hoodie design -->
+                    <div class="gallery-item" data-category="hoodies" 
+                         data-title="CORRUPTED" 
+                         data-description="Dark zip-up hoodie with corrupted aesthetic. Made from premium black cotton blend. Features subtle distressing and minimalistic design elements."
+                         data-price="$180" 
+                         data-image="pictures/corrupted2.png">
+                        <div class="item-image">
+                            <img src="pictures/corrupted2.png" alt="Corrupted Zip-Up Hoodie" class="design-image">
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">CORRUPTED</h3>
+                            <p class="item-description">ZIP-UP HOODIE</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="tees" 
+                         data-title="THE GREEK" 
+                         data-description="Retro plaid cropped shirt, cut in 100% cotton. A Greek sailor against the tide—Death Before Dishonor. Not fashion. A statement."
+
+                         data-price="$120" 
+                         data-image="pictures/The greek.png">
+                        <div class="item-image">
+                            <img src="pictures/The greek.png" alt="The Greek T-Shirt" class="design-image">
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">THE GREEK</h3>
+                            <p class="item-description">T-SHIRT</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="accessories">
+                        <div class="item-image">
+                            <div class="placeholder-image">
+                                <span class="placeholder-text">COMING SOON</span>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">SHADOW</h3>
+                            <p class="item-description">CAP</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="hoodies">
+                        <div class="item-image">
+                            <div class="placeholder-image">
+                                <span class="placeholder-text">COMING SOON</span>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">ABYSS</h3>
+                            <p class="item-description">PULLOVER</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="tees">
+                        <div class="item-image">
+                            <div class="placeholder-image">
+                                <span class="placeholder-text">COMING SOON</span>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">DEMON</h3>
+                            <p class="item-description">LONG SLEEVE</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="accessories">
+                        <div class="item-image">
+                            <div class="placeholder-image">
+                                <span class="placeholder-text">COMING SOON</span>
+                            </div>
+                        </div>
+                        <div class="item-info">
+                            <h3 class="item-title">NIGHT</h3>
+                            <p class="item-description">BEANIE</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">ALL</button>
+                    <button class="filter-btn" data-filter="hoodies">HOODIES</button>
+                    <button class="filter-btn" data-filter="tees">TEES</button>
+                    <button class="filter-btn" data-filter="accessories">ACCESSORIES</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2 class="about-title">ARCHIVE</h2>
+                    <p class="about-text">
+                        BLACK ON BLACK. MINIMALISTIC. DEMONIC.
+                    </p>
+                    <p class="about-text">
+                        INSPIRED BY CHROME HEARTS AND RICK OWENS.
+                    </p>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-element"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="contact-container">
+                <h2 class="contact-title">CONNECT</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">EMAIL</span>
+                        <span class="contact-value">contact@opiumarchive.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">INSTAGRAM</span>
+                        <span class="contact-value">@opiumarchive</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">STATUS</span>
+                        <span class="contact-value">DARK</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 OPIUM ARCHIVE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="product-image-container">
+                    <img id="modalImage" src="" alt="" class="modal-product-image">
+                </div>
+                <div class="product-details">
+                    <h2 id="modalTitle" class="modal-title"></h2>
+                    <p id="modalDescription" class="modal-description"></p>
+                    <div class="price-container">
+                        <span id="modalPrice" class="modal-price"></span>
+                    </div>
+                    
+                    <div class="size-selection">
+                        <h3 class="size-title">SIZE</h3>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="XS">XS</button>
+                            <button class="size-btn" data-size="S">S</button>
+                            <button class="size-btn" data-size="M">M</button>
+                            <button class="size-btn" data-size="L">L</button>
+                            <button class="size-btn" data-size="XL">XL</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selection">
+                        <h3 class="quantity-title">QUANTITY</h3>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus">-</button>
+                            <span id="quantity" class="quantity-display">1</span>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                    </div>
+                    
+                    <button class="add-to-cart-btn">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
